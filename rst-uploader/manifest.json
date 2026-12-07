@@ -9,8 +9,17 @@
       "strict_min_version": "115.0"
     }
   },
-  "host_permissions": [
-    "https://customers.rst.gov.ru/*",
-    "https://customers-loader.rst.gov.ru/*"
+  "host_permissions": ["https://customers.rst.gov.ru/*", "https://customers-loader.rst.gov.ru/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://customers.rst.gov.ru/desktop*"],
+      "js": ["dist/content/toolbarButton.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["dist/page/index.html"],
+      "matches": ["https://customers.rst.gov.ru/*"]
+    }
   ]
 }

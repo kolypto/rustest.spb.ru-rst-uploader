@@ -1,9 +1,5 @@
 import { getIdCall, uploadFile } from "../lib/api.js";
 
-declare const browser: {
-  permissions: { getAll(): Promise<{ origins?: string[] }> };
-};
-
 // Check origins: allowed domains
 async function consoleLogAllowedOrigins(): Promise<void> {
   const { origins } = await browser.permissions.getAll();

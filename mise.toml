@@ -11,5 +11,5 @@ outputs = ["rst-uploader/dist"]
 # tsc only handles .ts: the page's HTML is copied as-is
 run = """
 tsc -p rst-uploader/tsconfig.json
-cp rst-uploader/src/page/test.html rst-uploader/dist/page/
+cp rst-uploader/src/page/index.html rst-uploader/dist/page/
 """
