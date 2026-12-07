@@ -1,0 +1,11 @@
+[tools]
+# 22 is already installed locally
+node = "22"
+# Compiler for the `build` task
+"npm:typescript" = "5"
+
+[tasks.build]
+description = "Compile req.ts to plain JS in dist/, no minify"
+sources = ["*.ts"]
+outputs = ["dist"]
+run = "tsc -p tsconfig.json"
