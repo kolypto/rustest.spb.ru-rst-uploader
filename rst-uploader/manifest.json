@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "RST Uploader",
+  "version": "0.1.0",
+  "description": "Uploads Excel files to rst.gov.ru",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "rst-uploader@local",
+      "strict_min_version": "115.0"
+    }
+  },
+  "host_permissions": [
+    "https://customers.rst.gov.ru/*",
+    "https://customers-loader.rst.gov.ru/*"
+  ]
+}

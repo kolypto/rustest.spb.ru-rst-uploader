@@ -5,7 +5,11 @@ node = "22"
 "npm:typescript" = "5"
 
 [tasks.build]
-description = "Compile req.ts to plain JS in dist/, no minify"
-sources = ["*.ts"]
-outputs = ["dist"]
-run = "tsc -p tsconfig.json"
+description = "Compile the Firefox plugin to plain JS in rst-uploader/dist/, no minify"
+sources = ["rst-uploader/src/**/*"]
+outputs = ["rst-uploader/dist"]
+# tsc only handles .ts: the page's HTML is copied as-is
+run = """
+tsc -p rst-uploader/tsconfig.json
+cp rst-uploader/src/page/test.html rst-uploader/dist/page/
+"""
