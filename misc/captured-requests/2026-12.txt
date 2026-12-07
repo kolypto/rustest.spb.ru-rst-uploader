@@ -1,0 +1,492 @@
+---
+name: requests
+---
+
+fetch("https://customers.rst.gov.ru/api/extservices?roleId=78&appId=9", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en-US,en;q=0.9",
+    "cache-control": "no-cache",
+    "pragma": "no-cache"
+  },
+  "referrer": "https://customers.rst.gov.ru/desktop",
+  "body": null,
+  "method": "POST",
+  "mode": "cors",
+  "credentials": "include"
+});
+
+// Outcome 1:
+
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Date: Mon, 07 Dec 2026 17:59:16 GMT
+Cache-Control: no-cache, private
+X-RateLimit-Limit: 120
+X-RateLimit-Remaining: 119
+X-Content-Type-Options: nosniff
+X-Frame-Options: ALLOW-FROM www.rst.gov.ru
+X-XSS-Protection: 1; mode=block
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Vary: Origin
+
+{ "error": "Требуется авторизация. Выполните вход в систему.", "error_type": "auth" }
+
+// Outcome 2:
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Date: Sat, 05 Dec 2026 19:35:16 GMT
+Cache-Control: no-cache, private
+X-RateLimit-Limit: 120
+X-RateLimit-Remaining: 119
+X-Content-Type-Options: nosniff
+X-Frame-Options: ALLOW-FROM www.rst.gov.ru
+X-XSS-Protection: 1; mode=block
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Vary: Origin
+Upgrade: h2
+Content-Encoding: gzip
+
+{"data":{"idCall":"TjlrZKvBgis39n2chgN%2FRBCDkv8iCYm%2Byn%2FXIUZ9z7YghEWRLdXKVwoyLPpsXEyIVwg0YmrPkd%2B%2B%2BZVxUVL11ctZK7dU%2BqBHjjnymZqal5XOSv3quHGFxEcLDfwJh%2F8qwUcW3jUVvtiK%2F93w5UZU3KNl4lu9JerVz3YAtgJGbW2vzasHmsvygH3gj7AwspdZhVNOUCxxCoxlG%2BxH5HNPCapLojsc%2Fq%2FFbIvbryOnuEMdLTEuo5T1lFkSb9QcJA6RCEEmOHEcmffkdmc4nLA%2FZwyDdZBX5fnHgaJUwXaDH5O9JvlOQLjEfhOwvWDBFPSpjfnY0w9E1T5fb3rgMaHaLQ%3D%3D"}}
+
+---
+
+fetch("https://customers-loader.rst.gov.ru/upload.php/upload.php?idCall=TjlrZKvBgis39n2chgN%2FRBCDkv8iCYm%2Byn%2FXIUZ9z7YghEWRLdXKVwoyLPpsXEyIVwg0YmrPkd%2B%2B%2BZVxUVL11ctZK7dU%2BqBHjjnymZqal5XOSv3quHGFxEcLDfwJh%2F8qwUcW3jUVvtiK%2F93w5UZU3KNl4lu9JerVz3YAtgJGbW2vzasHmsvygH3gj7AwspdZhVNOUCxxCoxlG%2BxH5HNPCapLojsc%2Fq%2FFbIvbryOnuEMdLTEuo5T1lFkSb9QcJA6RCEEmOHEcmffkdmc4nLA%2FZwyDdZBX5fnHgaJUwXaDH5O9JvlOQLjEfhOwvWDBFPSpjfnY0w9E1T5fb3rgMaHaLQ%3D%3D", {
+  "headers": {
+    "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "accept-language": "en-US,en;q=0.9",
+    "cache-control": "no-cache",
+    "pragma": "no-cache",
+    "upgrade-insecure-requests": "1"
+  },
+  "referrer": "https://customers.rst.gov.ru/",
+  "body": null,
+  "method": "GET",
+  "mode": "cors",
+  "credentials": "include"
+});
+
+// Outcome 1:
+HTTP/1.1 403 Forbidden
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Date: Sat, 05 Dec 2026 19:59:15 GMT
+Upgrade: h2,h2c
+X-Frame-Options: ALLOW-FROM www.rst.gov.ru
+X-XSS-Protection: 1; mode=block
+X-Content-Type-Options: nosniff
+Content-Encoding: gzip
+
+Отказано в доступе. Код ошибки 1
+
+// Outcome 2:
+
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Date: Sat, 05 Dec 2026 19:35:17 GMT
+Upgrade: h2,h2c
+Vary: Accept-Encoding
+X-Frame-Options: ALLOW-FROM www.rst.gov.ru
+X-XSS-Protection: 1; mode=block
+X-Content-Type-Options: nosniff
+Content-Encoding: gzip
+
+
+<!doctype html>
+<html lang="ru">
+  <head><meta name='hmac-token-name' content='Ajax-Token'/>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Custom styles for this template -->
+    <link href="/css/dashboard.css" rel="stylesheet">
+    <script charset="utf-8" src="/63a2d840c2c19d1e44324fb4.js?1779982528570"></script>
+<script href="/js/form.js" type="text/javascript"></script>
+
+    <title>Выбор параметров для загрузки</title>
+
+	<script src="../js/forms.js"></script>
+  </head>
+  <body><noscript><img src="/1080828d3845282fbbfeae72196af680.gif" width="0" height="0" alt="" /></noscript>
+
+    <div class="container-fluid">
+      <div class="row">
+        <main role="main" class="col-12">
+    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+       <h3 class="h3">Выбор параметров для загрузки</h3>
+      <div class="btn-toolbar mb-2 mb-md-0">
+          <div class="btn-group mr-2">
+          </div>
+        </div>
+     </div>
+			<div class="col-md-12">
+				<form class="needs-validation" id="formEdit" method="POST" action="" enctype="multipart/form-data">
+					<div class="bg-danger  text-white" id="errM" style="padding:6px; display:none"></div>
+					<div class="form-group col-12 no-padding">
+						<input class="form-control" type="hidden" name="id_user_load" id="id_user_load" value="1796499316"/>
+					</div>
+					<div class="form-group col-12 no-padding">
+						<label for="id_enterprise">Подведомственная организация</label>
+						<select name="id_enterprise" id="id_enterprise" class="form-control">
+							<option value="228">ФБУ "Тест-С.-Петербург"</option>						</select>
+					</div>
+					<div class="form-group col-12 no-padding">
+						<label for="id_enterprise">Тип загружаемых данных</label>
+						<select name="dataType" id="dataType" class="form-control">
+
+<option value="c" selected>Клиенты</option>
+<option value="a">Договоры</option>
+<option value="b">Счета</option>
+<option value="s">Спецификации счетов</option>
+<option value="e">Эталоны</option>
+						</select>
+					</div>
+					<input type="hidden" name="source_type" id="source_excel" value="excel">
+					<div id="excel_fields">
+						<div class="form-group col-12 no-padding text-center mb-0">
+							<strong>В связи с новыми требованиями безопасности установлено ограничение на максимальное время загрузки файлов – 60 минут.</strong>
+						</div>
+						<div class="form-group col-12 no-padding">
+							Необходимо учитывать указанное ограничение по времени и в соответствии с этим подбирать размер файлов или ограничивать строки загрузки.
+						</div>
+						<div class="form-group col-12 no-padding">
+							<label for="userfile">Файл данных</label>
+							<input name="userfile" id="userfile" type="file" class="form-control" placeholder="выбрать файл">
+						</div>
+						<div class="form-group"><div class="row" style="margin-left:0; margin-right:0">
+							<div class="col-6" no-padding>
+								<label for="start_row">Начальная строка файла данных</label>
+								<input class="form-control" type="text" name="start_row" id="start_row" value="2"/>
+							</div>
+							<div class="col-6 no-padding">
+								<label for="end_row">Конечная строка файла данных</label>
+								<input class="form-control" type="text" name="end_row" id="end_row" value=""/>
+								<span> (если не задана, будут загружены все строки, начиная с начальной)</span>
+							</div>
+
+						</div></div>
+					</div>
+					<div class="form-group col-12 no-padding">
+						<button class="btn btn-sm btn-primary" type="button" id="btn_save" onclick="return doSave();">Загрузить</button>
+					</div>
+				</form>
+				<div>
+							<div class="progress"  id="prg_save" style="display:none;">
+							  <div class="progress-bar progress-bar-striped progress-bar-animated  bg-info" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%"  id="prg_save_tmr">
+								  идет загрузка: 00:00:00
+							  </div>
+
+							</div>
+											<div class="form-group col-12 no-padding text-center mt-3" id="prg_save_i" style="display:none;">
+						<em>При превышении времени загрузки на экране может появиться техническое сообщение «504 Gateway Time-out».<br />
+Рекомендуем проверять результаты загрузки в объекте «Журнал загрузки данных организации» в группе «Загрузка данных» модуля.
+</em>
+					</div>
+
+						</div>
+			</div>
+        </main>
+
+      </div>
+    </div>
+	<script type="text/javascript">
+
+		var tmr;
+		var tme = 0;
+		var tmo;
+		var empPeriods = [];
+
+		function getSourceType() {
+			var emp = document.getElementById("source_emp");
+			return emp && emp.checked ? "emp" : "excel";
+		}
+
+		function selectedOptionText(id) {
+			var select = document.getElementById(id);
+			if (!select || select.selectedIndex < 0) {
+				return "";
+			}
+
+			return select.options[select.selectedIndex].text;
+		}
+
+		function updateEmpPeriodInfo() {
+			var info = document.getElementById("emp_period_info");
+			var enterprise = document.getElementById("id_enterprise");
+			if (!info || !enterprise) {
+				return;
+			}
+
+			var idEnterprise = enterprise.value;
+			var dataTypeName = selectedOptionText("dataType");
+			var period = empPeriods[idEnterprise];
+
+			if (!period) {
+				info.className = "alert alert-warning mb-3";
+				info.textContent = "Для выбранной организации не найдена актуальная плановая заполняемость. Загрузка из ЕМП не будет выполнена.";
+				return;
+			}
+
+			info.className = "alert alert-info mb-3";
+			info.textContent = "Из ЕМП будут загружены данные «" + dataTypeName + "» за период с " + period.date_from_text + " по " + period.date_to_text + ".";
+		}
+
+		function onSourceChange() {
+			var source = getSourceType();
+			var excelFields = document.getElementById("excel_fields");
+			var empFields = document.getElementById("emp_fields");
+
+			if (excelFields) {
+				excelFields.style.display = source === "emp" ? "none" : "block";
+			}
+			if (empFields) {
+				empFields.style.display = source === "emp" ? "block" : "none";
+			}
+			updateEmpPeriodInfo();
+
+			return false;
+		}
+
+		function startProgress() {
+			document.getElementById("formEdit").style.display = "none";
+			document.getElementById("prg_save").style.display = "flex";
+			document.getElementById("prg_save_i").style.display = "block";
+			tme = 0;
+			tmr = setTimeout(timeUpd, 1000);
+			tmo = document.getElementById("prg_save_tmr");
+		}
+
+		function showError(eM, field, message) {
+			eM.innerHTML = message;
+			eM.style.display = "block";
+			if (field) {
+				field.style.border = '1px solid #ff0000';
+			}
+		}
+
+		function doSave() {
+			var eM = document.getElementById("errM");
+			eM.innerHTML = "";
+			eM.style.display = "none";
+
+			var o = document.getElementById("id_enterprise");
+			if (o.selectedIndex == -1 || o.options.length == 0 || o.options[0].innerHTML.length === 0) {
+				eM.innerHTML = "Не выбрана организация";
+				eM.style.display = "block";
+				o.style.border = '1px solid #ff0000';
+				return;
+			}
+
+			var t = document.getElementById("dataType").value;
+			var source = getSourceType();
+
+			if (source === "emp") {
+				startProgress();
+				return submitForm(0, "formEdit", "errM", "", t, "emp");
+			}
+
+			o = document.getElementById("start_row");
+			o.style.border = '';
+			var sr = o.value;
+			var srNum = 2;
+			if (sr !== undefined && sr.length > 0) {
+				srNum = parseInt(sr, 10);
+				if (isNaN(srNum) || srNum < 2) {
+					showError(eM, o, "Значение начальной строки должно быть не меньше 2");
+					return;
+				}
+			}
+			o = document.getElementById("end_row");
+			o.style.border = '';
+			var er = o.value;
+			if (er !== undefined && er.length > 0) {
+				er = parseInt(er, 10);
+				if (isNaN(er) || er < srNum) {
+					showError(eM, o, "Если значение конечной строки задано, оно не может меньше значения начальной строки");
+					return;
+				}
+			}
+			o = document.getElementById("userfile");
+			o.style.border = '';
+			if (!o.value) {
+				showError(eM, o, "Не выбран файл для загрузки");
+				return;
+			} else {
+				startProgress();
+				return submitForm(0, "formEdit", "errM", "", t, "excel");
+			}
+		}
+
+		function timeUpd() {
+			tme += 1;
+			tmm = parseInt(tme / 60);
+			var tms = String("00" + parseInt(tmm / 60).toString()).slice(-2) + ':' + String("00" + (tmm % 60).toString()).slice(-2) + ':' + String("00" + (tme % 60).toString()).slice(-2);
+			tmo.innerHTML = "идет загрузка: "+tms;
+			tmr = setTimeout(timeUpd, 1000);
+		}
+
+		var enterpriseSelect = document.getElementById("id_enterprise");
+		if (enterpriseSelect) {
+			enterpriseSelect.onchange = updateEmpPeriodInfo;
+		}
+
+		var dataTypeSelect = document.getElementById("dataType");
+		if (dataTypeSelect) {
+			dataTypeSelect.onchange = updateEmpPeriodInfo;
+		}
+
+		onSourceChange();
+	</script>
+  </body>
+</html>
+
+---
+
+// Form data: id_user_load=1796499316 id_enterprise=228 dataType=c source_type=excel userfile=(binary) start_row=2 end_row=
+
+
+fetch("https://customers-loader.rst.gov.ru/_c_upload.php", {
+  "headers": {
+    "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "accept-language": "en-US,en;q=0.9",
+    "cache-control": "no-cache",
+    "content-type": "multipart/form-data; boundary=----WebKitFormBoundaryaLgzAuJJAdrRlFPs",
+    "pragma": "no-cache",
+    "upgrade-insecure-requests": "1"
+  },
+  "referrer": "https://customers-loader.rst.gov.ru/upload.php/upload.php?idCall=TjlrZKvBgis39n2chgN%2FRBCDkv8iCYm%2Byn%2FXIUZ9z7YghEWRLdXKVwoyLPpsXEyIVwg0YmrPkd%2B%2B%2BZVxUVL11ctZK7dU%2BqBHjjnymZqal5XOSv3quHGFxEcLDfwJh%2F8qwUcW3jUVvtiK%2F93w5UZU3KNl4lu9JerVz3YAtgJGbW2vzasHmsvygH3gj7AwspdZhVNOUCxxCoxlG%2BxH5HNPCapLojsc%2Fq%2FFbIvbryOnuEMdLTEuo5T1lFkSb9QcJA6RCEEmOHEcmffkdmc4nLA%2FZwyDdZBX5fnHgaJUwXaDH5O9JvlOQLjEfhOwvWDBFPSpjfnY0w9E1T5fb3rgMaHaLQ%3D%3D",
+  "body": "------WebKitFormBoundaryaLgzAuJJAdrRlFPs\r\nContent-Disposition: form-data; name=\"id_user_load\"\r\n\r\n1796499316\r\n------WebKitFormBoundaryaLgzAuJJAdrRlFPs\r\nContent-Disposition: form-data; name=\"id_enterprise\"\r\n\r\n228\r\n------WebKitFormBoundaryaLgzAuJJAdrRlFPs\r\nContent-Disposition: form-data; name=\"dataType\"\r\n\r\nc\r\n------WebKitFormBoundaryaLgzAuJJAdrRlFPs\r\nContent-Disposition: form-data; name=\"source_type\"\r\n\r\nexcel\r\n------WebKitFormBoundaryaLgzAuJJAdrRlFPs\r\nContent-Disposition: form-data; name=\"userfile\"; filename=\"1-Контрагенты.xlsx\"\r\nContent-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\r\n\r\n\r\n------WebKitFormBoundaryaLgzAuJJAdrRlFPs\r\nContent-Disposition: form-data; name=\"start_row\"\r\n\r\n2\r\n------WebKitFormBoundaryaLgzAuJJAdrRlFPs\r\nContent-Disposition: form-data; name=\"end_row\"\r\n\r\n\r\n------WebKitFormBoundaryaLgzAuJJAdrRlFPs--\r\n",
+  "method": "POST",
+  "mode": "cors",
+  "credentials": "include"
+});
+
+
+// Outcome 1
+
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Date: Sat, 05 Dec 2026 19:39:04 GMT
+Upgrade: h2,h2c
+Vary: Accept-Encoding
+X-Frame-Options: ALLOW-FROM www.rst.gov.ru
+X-XSS-Protection: 1; mode=block
+X-Content-Type-Options: nosniff
+Content-Encoding: gzip
+
+﻿﻿
+
+<!doctype html>
+<html lang="ru">
+  <head><meta name='hmac-token-name' content='Ajax-Token'/>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Custom styles for this template -->
+    <link href="/css/dashboard.css" rel="stylesheet">
+    <script charset="utf-8" src="/6928655575962d31410ff793.js?1779982528570"></script>
+<script href="/js/form.js" type="text/javascript"></script>
+
+    <title>Загрузка данных по клиентам завершена</title>
+
+  </head>
+  <body><noscript><img src="/c55143c900277f6c3f7d899235167932.gif" width="0" height="0" alt="" /></noscript>
+
+    <div class="container-fluid">
+      <div class="row">
+        <main role="main" class="col-12">
+    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+       <h3 class="h3">Загрузка данных по клиентам завершена (Время загрузки: 00:00:00)</h3>
+      <div class="btn-toolbar mb-2 mb-md-0">
+          <div class="btn-group mr-2">
+          </div>
+        </div>
+     </div>
+			<div class="col-12">
+					Номер загрузки 1796499544					<div class="bg-success  text-white" style="padding:6px;">"Добавлено: 0 Обновлено: 1"</div>			</div>
+  			<!--<div class="col-12">
+				<a class="btn btn-sm btn-primary" style="margin-top:16px;" href="./upload.php">Загрузить заново</a>
+			</div>-->
+      </main>
+      </div>
+    </div>
+  </body>
+</html>
+
+// Outcome 2
+
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+
+Неверный формат загружаемого файла <./tmp/1796673600.xslx>
+
+// Outcome 3
+
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Date: Sat, 05 Dec 2026 20:08:31 GMT
+Upgrade: h2,h2c
+Vary: Accept-Encoding
+X-Frame-Options: ALLOW-FROM www.rst.gov.ru
+X-XSS-Protection: 1; mode=block
+X-Content-Type-Options: nosniff
+Content-Encoding: gzip
+
+﻿
+
+<!doctype html>
+<html lang="ru">
+  <head><meta name='hmac-token-name' content='Ajax-Token'/>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Custom styles for this template -->
+    <link href="/css/dashboard.css" rel="stylesheet">
+    <script charset="utf-8" src="/6928655575962d31410ff793.js?1779982528570"></script>
+<script href="/js/form.js" type="text/javascript"></script>
+
+    <title>Загрузка данных по договорам завершена</title>
+
+  </head>
+  <body><noscript><img src="/c55143c900277f6c3f7d899235167932.gif" width="0" height="0" alt="" /></noscript>
+
+    <div class="container-fluid">
+      <div class="row">
+        <main role="main" class="col-12">
+    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+       <h3 class="h3">Загрузка данных по договорам завершена (Время загрузки: 00:00:00)</h3>
+      <div class="btn-toolbar mb-2 mb-md-0">
+          <div class="btn-group mr-2">
+          </div>
+        </div>
+     </div>
+			<div class="col-12">
+					Номер загрузки 1796501311					<div class="bg-danger  text-white" style="padding:6px;">"Добавлено: 0 Обновлено: 0 Ошибка в строке 2: для ид. договора 2332865 в таблице клиентов не найден идентификатор клиента 9999999"</div>			</div>
+  			<!--<div class="col-12">
+				<a class="btn btn-sm btn-primary" style="margin-top:16px;" href="./upload.php">Загрузить заново</a>
+			</div>-->
+        </main>
+      </div>
+    </div>
+ </body>
+</html>
