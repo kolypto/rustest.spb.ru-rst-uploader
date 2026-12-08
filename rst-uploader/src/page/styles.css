@@ -111,7 +111,11 @@ table#uploads {
     /* File status */
     th.files {
         div { display: inline-block; padding: 0 5px; }
-        div.current { color: var(--status-current); }
+        div.current {
+            color: var(--status-current);
+            border: 1px solid var(--status-current);
+            border-radius: 100%;
+        }
         div.pending { color: var(--status-pending); }
         div.success { color: var(--status-success); }
         div.error { color: var(--status-error); }

@@ -23,10 +23,13 @@ export class UploadFolder {
   constructor(dir: string, files: UploadFile[]) {
     this.clientId = dir;
     this.files = files;
-    this.uiRow = tableRowTemplate.content.firstElementChild!.cloneNode(true) as HTMLTableRowElement;
 
     // Must be sorted: 1, 2, 3, 4, 5
     this.files.sort((a, b) => a.filePrefix - b.filePrefix);
+
+    // <tr>
+    // Using `firstElementChild`: because otherwise DocumentFragment gets lost on appendChild()
+    this.uiRow = tableRowTemplate.content.firstElementChild!.cloneNode(true) as HTMLTableRowElement;
 
     // Initial render
     this.render();
@@ -46,7 +49,6 @@ export class UploadFolder {
     this.uiRow.className = finalResult.uiCssClassState();
 
     // <th>: client, files
-    console.log(this, this.uiRow);
     this.uiRow.querySelector(".client")!.textContent = this.clientId;
     this.uiRow.querySelector(".files")!.replaceChildren(
       ...this.files.map((f) =>
@@ -118,7 +120,11 @@ export class UploadFile {
 // - If a file has failed, go one back and retry, then retry this one again.
 export async function upload(folders: UploadFolder[], stopSignal: { stop: boolean }) {
   for (const folder of folders) {
-    for (const file of folder.files) {
+    let failCount = new Array<number>(folder.files.length).fill(0);
+
+    for (let i = 0; i < folder.files.length; i++) {
+      const file = folder.files[i];
+
       // Skip already uploaded
       if (file.result?.success) {
         continue;
@@ -145,14 +151,37 @@ export async function upload(folders: UploadFolder[], stopSignal: { stop: boolea
       } catch (e) {
         // Error
         file.result = { success: false, error: String(e), inserted: 0, updated: 0, uploadId: 0 };
-      } finally {
-        file.isCurrent = false;
       }
+
+      // Render
+      file.isCurrent = false;
       folder.render();
 
-      // Failed file? Break. Folder done.
-      if (!file.result.success) {
-        break;
+      // Success?
+      if (file.result.success) {
+        // Clear fail markers
+        failCount[i] = 0;
+      } else {
+        // Sleep more. Let error be seen.
+        await sleep(humanSleepMs * 2);
+
+        // Error.
+        // Fail count.
+        failCount[i]++;
+
+        // Failed for the second time? Folder done. Break;
+        if (failCount[i] > 1) {
+          break;
+        }
+
+        // Fails for the first time? Retry self & retry prev.
+        // Clear errors so that the loop gets through the success check
+        folder.files[i].result = undefined;
+        i--;
+        if (i >= 0) {
+          folder.files[i].result = undefined;
+          i--;
+        }
       }
     }
     folder.render();
