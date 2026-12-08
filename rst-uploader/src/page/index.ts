@@ -1,4 +1,64 @@
-import { getIdCall, uploadFile } from "../lib/api.js";
+import { enumerateFoldersForUpload } from "./files.js";
+import { UploadFolder, upload } from "./upload.js";
+
+//--- Elements
+
+// <input type=file>: folder
+const folderInput = document.querySelector<HTMLInputElement>("#folder")!;
+
+// <table> with statuses
+const tableUploads = document.querySelector<HTMLTableSectionElement>("#uploads tbody")!;
+
+// <button> start/stop
+const startButton = document.querySelector<HTMLButtonElement>("#start")!;
+const stopButton = document.querySelector<HTMLButtonElement>("#stop")!;
+
+//--- State
+
+let state = {
+  uploads: [] as UploadFolder[],
+
+  // Reset files
+  reset() {
+    this.uploads = [];
+    tableUploads.replaceChildren();
+    this.isRunning = false;
+  },
+
+  // Set UI state: is running | is not running
+  set isRunning(running: boolean) {
+    startButton.disabled = running;
+    folderInput.disabled = running;
+    stopButton.disabled = !running;
+  },
+
+  // Start
+  async start() {
+    this.isRunning = true;
+    await upload(this.uploads, (this.stopsignal = { stop: false }));
+    this.isRunning = false;
+  },
+  async stop() {
+    this.stopsignal.stop = true;
+  },
+  stopsignal: { stop: false },
+};
+
+//--- Events
+folderInput.addEventListener("change", onFolderSelected);
+
+onFolderSelected(); // if default values are still selected
+startButton.addEventListener("click", async (event) => await state.start());
+stopButton.addEventListener("click", async (event) => await state.stop());
+
+//--- Actions
+
+// Upload folder selected
+function onFolderSelected(): void {
+  state.reset();
+  state.uploads = enumerateFoldersForUpload([...(folderInput.files ?? [])]);
+  tableUploads.replaceChildren(...state.uploads.map((f) => f.uiRow));
+}
 
 // Check origins: allowed domains
 async function consoleLogAllowedOrigins(): Promise<void> {
@@ -6,32 +66,3 @@ async function consoleLogAllowedOrigins(): Promise<void> {
   console.log("rst-uploader: hosts", origins);
 }
 void consoleLogAllowedOrigins();
-
-// Upload a file selected in #userfile
-export async function uploadSelectedFile() {
-  const fileInput = document.querySelector<HTMLInputElement>("#userfile");
-  if (fileInput?.files?.length !== 1) {
-    throw new Error("No file selected");
-  }
-  const idCall = await getIdCall();
-  return await uploadFile(idCall, "c", fileInput.files[0]);
-}
-
-// Show text in #result
-function showResult(text: string): void {
-  const pre = document.querySelector("#result");
-  if (pre) {
-    pre.textContent = text;
-  }
-}
-
-// Upload on click
-function onUploadClick(): void {
-  uploadSelectedFile().then(
-    (result) => showResult(JSON.stringify(result, null, 2)),
-    (error: unknown) => showResult(error instanceof Error ? error.message : String(error)),
-  );
-}
-
-// Assign handlers
-document.querySelector("#upload")?.addEventListener("click", onUploadClick);

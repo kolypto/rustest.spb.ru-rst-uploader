@@ -22,7 +22,7 @@ const LOADER_URL = "https://customers-loader.rst.gov.ru";
  *        <input type="hidden" name="id_user_load" value="1796499316"/>
  *        <select name="id_enterprise"><option value="228">ФБУ "Тест-С.-Петербург"</option></select>
  * 3. Upload the file:
- *    POST https://customers-loader.rst.gov.ru/_c_upload.php
+ *    POST https://customers-loader.rst.gov.ru/_c_upload.php | _a_upload.php | _b_upload.php | _s_upload.php | _e_upload.php
  *    multipart/form-data: id_user_load, id_enterprise, dataType=c, source_type=excel,
  *    userfile (the file), start_row, end_row
  *    Always HTTP 200 OK; success and failure differ only in the page text.
@@ -64,7 +64,7 @@ export async function getIdCall(): Promise<string> {
 //   const idCall = location.href.slice(65);
 //   const file = document.querySelector('#userfile').files[0];
 //   await uploadFile(idCall, 'c', file);
-export async function uploadFile(idCall: string, dataType: (typeof DataType)[keyof typeof DataType], file: File): Promise<UploadResult> {
+export async function uploadFile(idCall: string, dataType: DataTypeValue, file: File): Promise<UploadResult> {
   // Prepare upload: get upload id
   const upload = await prepareUpload(idCall);
   const form = new FormData();
@@ -79,7 +79,7 @@ export async function uploadFile(idCall: string, dataType: (typeof DataType)[key
   // Upload file.
   // No "Content-Type" header: the browser must set the multipart boundary itself.
   // The original request was sent from the upload page; only works when run from the same origin.
-  const req = await fetch(`${LOADER_URL}/_c_upload.php`, {
+  const req = await fetch(`${LOADER_URL}/_${dataType}_upload.php`, {
     method: "POST",
     body: form,
     referrer: `${LOADER_URL}/upload.php/upload.php?idCall=${idCall}`,
@@ -111,7 +111,7 @@ export async function uploadFile(idCall: string, dataType: (typeof DataType)[key
   if (!uploadId || !insertedUpdated) {
     throw new Error(`upload: results parsing failed: no data found: ${resultsDiv.textContent.slice(0, 1024)}`);
   }
-  const error = resultsDiv.querySelector("div.bg-danger")?.textContent?.slice(insertedUpdated[0].length).trim().replace(/"$/, "");
+  const error = resultsDiv.querySelector("div.bg-danger") && resultsDiv.textContent;
 
   return {
     success: !error,
@@ -148,6 +148,8 @@ export const DataType = {
   //<option value="e">Эталоны</option>
   Etalons: "e",
 } as const;
+
+export type DataTypeValue = (typeof DataType)[keyof typeof DataType];
 
 // Fetch upload page, get form values:
 // - id_user_load — уникальный ID загрузки

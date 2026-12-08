@@ -1,0 +1,119 @@
+/* Colors follow the system theme: light or dark */
+:root {
+    color-scheme: light dark;
+    --accent: #0058cc;
+    --muted: #666666;
+    --border: #cccccc;
+
+    --status-current: #05c;
+    --status-pending: #555;
+    --status-success: #353;
+    --status-error: #533;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --accent: #7ab3ff;
+        --muted: #999999;
+        --border: #444444;
+
+        --status-current: #09F;
+        --status-pending: #999;
+        --status-success: #595;
+        --status-error: #955;
+    }
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    font:
+        15px/1.4 system-ui,
+        sans-serif;
+}
+
+/* Controls */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding-bottom: 12px;
+
+    label {
+        color: var(--muted);
+    }
+
+    select,
+    input {
+        padding: 4px 8px;
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+    }
+
+    select:focus-visible,
+    input:focus-visible {
+        border-color: var(--accent);
+        outline: 2px solid var(--accent);
+    }
+}
+
+/* Uploads table */
+table#uploads {
+    width: 100%;
+    border-collapse: collapse;
+
+    th, td {
+        padding: 6px 8px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+    }
+    thead th {
+        color: var(--accent);
+    }
+    tbody th { width: 10%; }
+
+    tbody tr:hover {
+        background: color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+    td:empty::before {
+        content: "–";
+    }
+    th {
+        white-space: nowrap;
+    }
+    td {
+        overflow-wrap: anywhere;
+    }
+
+    /* Row status */
+    tr.current {
+        background: color-mix(in srgb, var(--status-current) 12%, transparent);
+    }
+    tr.pending {
+    }
+    tr.success {
+        td.result::before {
+            content: "✅ ";
+            color: var(--status-success);
+        }
+    }
+    tr.error {
+        td.result::before {
+            content: "❌ ";
+            color: var(--status-error);
+        }
+    }
+
+    /* File status */
+    th.files {
+        div { display: inline-block; padding: 0 5px; }
+        div.current { color: var(--status-current); }
+        div.pending { color: var(--status-pending); }
+        div.success { color: var(--status-success); }
+        div.error { color: var(--status-error); }
+    }
+}
