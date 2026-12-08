@@ -17,7 +17,7 @@
         --muted: #999999;
         --border: #444444;
 
-        --status-current: #09F;
+        --status-current: #09f;
         --status-pending: #999;
         --status-success: #595;
         --status-error: #955;
@@ -59,6 +59,15 @@ header {
         border-color: var(--accent);
         outline: 2px solid var(--accent);
     }
+
+    button {
+        cursor: pointer;
+    }
+
+    /* "Отчёт об ошибках": floats at the right edge of the header */
+    button#errors {
+        margin-left: auto;
+    }
 }
 
 /* Uploads table */
@@ -66,7 +75,8 @@ table#uploads {
     width: 100%;
     border-collapse: collapse;
 
-    th, td {
+    th,
+    td {
         padding: 6px 8px;
         text-align: left;
         border-bottom: 1px solid var(--border);
@@ -74,7 +84,9 @@ table#uploads {
     thead th {
         color: var(--accent);
     }
-    tbody th { width: 10%; }
+    tbody th {
+        width: 10%;
+    }
 
     tbody tr:hover {
         background: color-mix(in srgb, var(--accent) 12%, transparent);
@@ -110,14 +122,23 @@ table#uploads {
 
     /* File status */
     th.files {
-        div { display: inline-block; padding: 0 5px; }
+        div {
+            display: inline-block;
+            padding: 0 5px;
+        }
         div.current {
             color: var(--status-current);
             border: 1px solid var(--status-current);
             border-radius: 100%;
         }
-        div.pending { color: var(--status-pending); }
-        div.success { color: var(--status-success); }
-        div.error { color: var(--status-error); }
+        div.pending {
+            color: var(--status-pending);
+        }
+        div.success {
+            color: var(--status-success);
+        }
+        div.error {
+            color: var(--status-error);
+        }
     }
 }

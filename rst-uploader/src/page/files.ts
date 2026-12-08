@@ -40,7 +40,6 @@ function parseUploadXlsxFile(file: File): UploadFileInfo | undefined {
   // - 'parent/1234/1-Договоры.xlsx'
   const nameRex = /(^|\/)(?<clientId>\d+)\/(?<filename>(?<type>\d)-.+)\.xlsx$/i;
   const g = file.webkitRelativePath.match(nameRex)?.groups;
-  console.log(file, g);
   if (!g) {
     return;
   }
