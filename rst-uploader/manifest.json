@@ -12,7 +12,7 @@
   "host_permissions": ["https://customers.rst.gov.ru/*", "https://customers-loader.rst.gov.ru/*"],
   "content_scripts": [
     {
-      "matches": ["https://customers.rst.gov.ru/desktop*"],
+      "matches": ["https://customers.rst.gov.ru/*"],
       "js": ["dist/content/toolbarButton.js"]
     }
   ],

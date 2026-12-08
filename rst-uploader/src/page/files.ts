@@ -34,9 +34,13 @@ interface UploadFileInfo {
 // Parse file name, e.g.:
 // - <selected-dir-name>/<clientId>/2-Договоры.xlsx
 function parseUploadXlsxFile(file: File): UploadFileInfo | undefined {
-  // Parse
-  const nameRex = /\/(?<clientId>\d+)\/(?<filename>(?<type>\d)-.+)\.xlsx$/i;
+  // Parse.
+  // Cases:
+  // - '1234/1-Договоры.xlsx'
+  // - 'parent/1234/1-Договоры.xlsx'
+  const nameRex = /(^|\/)(?<clientId>\d+)\/(?<filename>(?<type>\d)-.+)\.xlsx$/i;
   const g = file.webkitRelativePath.match(nameRex)?.groups;
+  console.log(file, g);
   if (!g) {
     return;
   }

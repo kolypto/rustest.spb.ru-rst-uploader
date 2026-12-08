@@ -16,14 +16,14 @@ function addButton(toolbar: Element): void {
   button.href = browser.runtime.getURL(PAGE_PATH);
   button.target = "_blank";
   button.textContent = "🚀 Мультизагрузка";
-  button.style.color = 'black';
-  button.style.marginLeft = '.5em';
+  button.style.color = "black";
+  button.style.marginLeft = ".5em";
   toolbar.append(button);
 }
 
 // The toolbar is rendered by a script and may appear (or be re-rendered) after this one runs
 new MutationObserver(() => {
-  const toolbar = document.querySelector(".dx-toolbar .dx-toolbar-items-container .dx-toolbar-before");
+  const toolbar = document.querySelector(TOOLBAR_SELECTOR);
   if (toolbar) {
     addButton(toolbar);
   }
